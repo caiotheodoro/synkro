@@ -1,0 +1,36 @@
+# Brand
+
+One ring cut into five segments, one per backend service. The gaps are the hand-offs between services. One segment has stepped half its width out of the ring: `logistics-engine`, the service that starts the hand-offs.
+
+## Palette
+
+| Role | Light ground `#ffffff` | Dark ground `#0d1117` |
+|---|---|---|
+| Ink | `#111111` | `#fffff5` |
+| Muted | `#666660` | `#9a9a90` |
+| Magenta (one segment only) | `#c2188f` (5.50:1) | `#f25fc4` (6.50:1) |
+
+Flat fills only. Magenta marks the `logistics-engine` segment in the mark and the hero and appears nowhere else.
+
+## Mark
+
+`docs/assets/mark-light.svg`, `mark-dark.svg`, `viewBox="0 0 57.91 57.91"`. It carries no letters.
+
+- A ring 10.5 thick: inner radius 16, outer radius 26.5.
+- Five cuts, each a straight slot 5.2 wide, so the segment ends are square and parallel.
+- Clockwise from the upper left the segments take 60.1, 82.6, 60.1, 68.2 and 89.0 degrees of the ring, slot centre to slot centre. In order: `api-gateway-auth`, `logistics-engine`, `inventory-sync-service`, `notification-service`, `ai-ml-predictions`.
+- The second segment sits 5.25 further out (radii 21.25 to 31.75) and is magenta. The other four are ink.
+- In one colour, fill all five with ink. The step out still shows. Segment lengths are drawing, not data.
+
+The earlier logo, `frontend-auth/src/assets/logo.svg`, is a set of concentric blue rings. The app still uses it. This mark keeps the ring and drops the blue.
+
+## Hero
+
+`docs/assets/hero-light.svg`, `hero-dark.svg`, 900 wide. The same ring opened out: five segments of one arc of radius 1600, 46 thick, 120, 176, 120, 140 and 192 long with 30 between them. Those lengths and the gap give the mark its angles.
+
+- `logistics-engine` is magenta and sits 23 further out, as in the mark.
+- Names are lowercase Satoshi Medium outlined to paths at 27 px, turned to the arc. The font is not in this repository.
+- A muted square, 14 wide, sits in the two gaps beside `logistics-engine`. Each marks a call between neighbours that exists in the code: the token check at `api-gateway-auth` over HTTP and the stock reservation in `inventory-sync-service` over gRPC.
+- The other two gaps are empty on purpose. `notification-service` takes its events from RabbitMQ queues and `ai-ml-predictions` reads the logistics database.
+
+Mark and hero have no build step. They are static files; edit the paths to change them.
