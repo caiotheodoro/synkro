@@ -8,9 +8,10 @@ One ring cut into five segments, one per backend service. The gaps are the hand-
 |---|---|---|
 | Ink | `#111111` | `#fffff5` |
 | Muted | `#666660` | `#9a9a90` |
-| Magenta (one segment only) | `#c2188f` (5.50:1) | `#f25fc4` (6.50:1) |
+| Mass (hero segments) | `#d9d8cb` | `#2f3742` |
+| Magenta (one shape per drawing) | `#c2188f` (5.50:1) | `#f25fc4` (6.50:1) |
 
-Flat fills only. Magenta marks the `logistics-engine` segment in the mark and the hero and appears nowhere else.
+Flat fills only. Magenta marks one thing in each drawing: the `logistics-engine` segment in the mark, and in the hero the gRPC call that service makes.
 
 ## Mark
 
@@ -26,11 +27,11 @@ The earlier logo, `frontend-auth/src/assets/logo.svg`, is a set of concentric bl
 
 ## Hero
 
-`docs/assets/hero-light.svg`, `hero-dark.svg`, 900 wide. The same ring opened out: five segments of one arc of radius 1600, 46 thick, 120, 176, 120, 140 and 192 long with 30 between them. Those lengths and the gap give the mark its angles.
+`docs/assets/hero-light.svg`, `hero-dark.svg`, `viewBox="0 0 880 290"`. The same ring opened out and seen from inside: five segments of one arc of radius 3000, 34 thick, 192, 120, 176, 120 and 140 long with 20 between them. The lengths are the mark's. The row starts at `ai-ml-predictions`, so `api-gateway-auth` sits near the middle.
 
-- `logistics-engine` is magenta and sits 23 further out, as in the mark.
-- Names are lowercase Satoshi Medium outlined to paths at 27 px, turned to the arc. The font is not in this repository.
-- A muted square, 14 wide, sits in the two gaps beside `logistics-engine`. Each marks a call between neighbours that exists in the code: the token check at `api-gateway-auth` over HTTP and the stock reservation in `inventory-sync-service` over gRPC.
-- The other two gaps are empty on purpose. `notification-service` takes its events from RabbitMQ queues and `ai-ml-predictions` reads the logistics database.
+- Segments are mass tone in both files. Each label is one word of its service name (`predictions`, `gateway`, `logistics`, `inventory`, `notification`), lowercase Satoshi Medium outlined to paths at 26, on one baseline, starting at its segment's left end. The font is not in this repository.
+- A half ring joins two segments where the README's Services table states a call. Three thin ones, 2.5 wide, are the token checks at `api-gateway-auth` over HTTP. One thick magenta one, 6 wide, is `logistics-engine` reserving stock in `inventory-sync-service` over gRPC.
+- `notification-service` has no half ring because the table names no caller. RabbitMQ is not drawn: no service here consumes another's exchange.
+- The dark file keeps every path and thins the strokes by a tenth.
 
 Mark and hero have no build step. They are static files; edit the paths to change them.

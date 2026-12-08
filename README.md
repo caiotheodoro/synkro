@@ -18,11 +18,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Five thick segments of one wide arc, labelled api-gateway-auth, logistics-engine, inventory-sync-service, notification-service and ai-ml-predictions. logistics-engine is magenta and sits half a step outside the others. A small square sits in the gap on each side of it." width="880">
+    <img src="docs/assets/hero-light.svg" alt="Five segments of one wide arc, labelled predictions, gateway, logistics, inventory and notification. Thin half rings join gateway to predictions, to logistics and to inventory. One thick magenta half ring joins logistics to inventory. Notification has none." width="880">
   </picture>
 </p>
 
-<p align="center"><sub>A square marks each gap the code crosses directly: <code>logistics-engine</code> checks tokens at <code>api-gateway-auth</code> over HTTP and reserves stock in <code>inventory-sync-service</code> over gRPC. The other two take their work another way, see <a href="#services">Services</a>.</sub></p>
+<p align="center"><sub>Thin half rings are the HTTP token checks three services make at <code>api-gateway-auth</code>. The thick magenta one is <code>logistics-engine</code> reserving stock in <code>inventory-sync-service</code> over gRPC. No call into <code>notification-service</code> is drawn: it takes events on its own HTTP API and queues them in RabbitMQ, see <a href="#services">Services</a>.</sub></p>
 
 Synkro is a microservice-based inventory management and prediction system. It tracks stock, orders, payments and shipping, and forecasts demand from the same data.
 
