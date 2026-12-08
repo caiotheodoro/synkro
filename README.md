@@ -18,11 +18,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Five segments of one wide arc, labelled predictions, gateway, logistics, inventory and notification. Thin half rings join gateway to predictions, to logistics and to inventory. One thick magenta half ring joins logistics to inventory. Notification has none." width="880">
+    <img src="docs/assets/hero-light.svg" alt="Five segments of one shallow arc, labelled predictions, gateway, logistics, inventory and notification. Low half rings above them are calls. Thin ones, labelled token check, join gateway to predictions, to logistics and to inventory. One magenta one, labelled grpc, joins logistics to inventory. Notification has none." width="880">
   </picture>
 </p>
 
-<p align="center"><sub>Thin half rings are the HTTP token checks three services make at <code>api-gateway-auth</code>. The thick magenta one is <code>logistics-engine</code> reserving stock in <code>inventory-sync-service</code> over gRPC. No call into <code>notification-service</code> is drawn: it takes events on its own HTTP API and queues them in RabbitMQ, see <a href="#services">Services</a>.</sub></p>
+<p align="center"><sub>Each half ring is a call the <a href="#services">Services</a> table states. Thin: a service checking a token at <code>api-gateway-auth</code> over HTTP. Magenta: <code>logistics-engine</code> reserving stock in <code>inventory-sync-service</code> over gRPC. <code>notification-service</code> has none: the table names no caller for its HTTP API.</sub></p>
 
 Synkro is a microservice-based inventory management and prediction system. It tracks stock, orders, payments and shipping, and forecasts demand from the same data.
 

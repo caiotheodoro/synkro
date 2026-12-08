@@ -27,11 +27,13 @@ The earlier logo, `frontend-auth/src/assets/logo.svg`, is a set of concentric bl
 
 ## Hero
 
-`docs/assets/hero-light.svg`, `hero-dark.svg`, `viewBox="0 0 880 290"`. The same ring opened out and seen from inside: five segments of one arc of radius 3000, 34 thick, 192, 120, 176, 120 and 140 long with 20 between them. The lengths are the mark's. The row starts at `ai-ml-predictions`, so `api-gateway-auth` sits near the middle.
+`docs/assets/hero-light.svg`, `hero-dark.svg`, `viewBox="0 0 880 240"`. The same ring opened out and seen from inside: five segments of one arc of radius 3000, 34 thick, 192, 120, 176, 120 and 140 long with 20 between them. The lengths are the mark's. The row starts at `ai-ml-predictions`, so `api-gateway-auth` sits near the middle.
 
-- Segments are mass tone in both files. Each label is one word of its service name (`predictions`, `gateway`, `logistics`, `inventory`, `notification`), lowercase Satoshi Medium outlined to paths at 26, on one baseline, starting at its segment's left end. The font is not in this repository.
-- A half ring joins two segments where the README's Services table states a call. Three thin ones, 2.5 wide, are the token checks at `api-gateway-auth` over HTTP. One thick magenta one, 6 wide, is `logistics-engine` reserving stock in `inventory-sync-service` over gRPC.
-- `notification-service` has no half ring because the table names no caller. RabbitMQ is not drawn: no service here consumes another's exchange.
+- Segments are mass tone in both files. Each is named by one word of its service name (`predictions`, `gateway`, `logistics`, `inventory`, `notification`) on one baseline under its left end.
+- A low half ellipse joins two segments where the README's Services table states a call. All share one height family: 34 above their feet, 56 for the one that spans a segment. Thin ones, 2.5 wide, are token checks at `api-gateway-auth` over HTTP. One magenta one, 5.5 wide, is `logistics-engine` reserving stock in `inventory-sync-service` over gRPC.
+- Two call labels name the kinds once each, ending just left of the arc they name: `token check` in muted, `grpc` in ink.
+- Every word is lowercase Satoshi Medium at 26, outlined to paths. The font is not in this repository.
+- `notification-service` has no call because the table names no caller. RabbitMQ is not drawn: no service here consumes another's exchange.
 - The dark file keeps every path and thins the strokes by a tenth.
 
 Mark and hero have no build step. They are static files; edit the paths to change them.
